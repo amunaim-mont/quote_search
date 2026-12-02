@@ -1,0 +1,26 @@
+<%- include("partials/header", { title: "QuoteFinder" }) %>
+<section class="hero-card p-4 p-md-5 mb-4 rounded-4">
+  <p class="text-uppercase small fw-bold text-primary mb-2">Search the collection</p>
+  <h1 class="display-5 fw-bold">Find a quote that speaks to you.</h1>
+  <p class="lead text-secondary">Search famous quotes by keyword, author, category, or number of likes.</p>
+</section>
+<% if (error) { %><div class="alert alert-warning"><%= error %></div><% } %>
+<div class="row g-4">
+  <div class="col-lg-6"><div class="card search-card h-100"><div class="card-body p-4">
+    <h2 class="h4">Search by keyword</h2><p class="text-secondary">Find quotes containing a word or phrase.</p>
+    <form action="/searchByKeyword" method="GET"><label class="form-label" for="keyword">Keyword</label><input class="form-control mb-3" id="keyword" type="text" name="keyword" placeholder="Example: life" required><button class="btn btn-primary" type="submit">Search quotes</button></form>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card search-card h-100"><div class="card-body p-4">
+    <h2 class="h4">Search by author</h2><p class="text-secondary">Choose an author from the database.</p>
+    <form action="/searchByAuthor" method="GET"><label class="form-label" for="authorId">Author</label><select class="form-select mb-3" id="authorId" name="authorId" required><option value="">Choose an author...</option><% authors.forEach(author => { %><option value="<%= author.authorId %>"><%= author.firstName %> <%= author.lastName %></option><% }) %></select><button class="btn btn-primary" type="submit">Search by author</button></form>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card search-card h-100"><div class="card-body p-4">
+    <h2 class="h4">Search by category</h2><p class="text-secondary">Browse categories stored in the database.</p>
+    <form action="/searchByCategory" method="GET"><label class="form-label" for="category">Category</label><select class="form-select mb-3" id="category" name="category" required><option value="">Choose a category...</option><% categories.forEach(item => { %><option value="<%= item.category %>"><%= item.category %></option><% }) %></select><button class="btn btn-primary" type="submit">Search by category</button></form>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card search-card h-100"><div class="card-body p-4">
+    <h2 class="h4">Search by likes</h2><p class="text-secondary">Find quotes within a likes range.</p>
+    <form action="/searchByLikes" method="GET" class="row g-2"><div class="col-6"><label class="form-label" for="minLikes">Minimum</label><input class="form-control" id="minLikes" name="minLikes" type="number" min="0" placeholder="0"></div><div class="col-6"><label class="form-label" for="maxLikes">Maximum</label><input class="form-control" id="maxLikes" name="maxLikes" type="number" min="0" placeholder="200"></div><div class="col-12"><button class="btn btn-primary mt-2" type="submit">Search by likes</button></div></form>
+  </div></div></div>
+</div>
+<%- include("partials/footer") %>

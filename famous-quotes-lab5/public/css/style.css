@@ -1,0 +1,30 @@
+body {
+  background: #f5f7fb;
+  color: #202938;
+}
+
+main { min-height: 78vh; }
+
+.hero-card {
+  background: linear-gradient(135deg, #e8f1ff, #ffffff);
+  border: 1px solid #dbe7f8;
+}
+
+.search-card, .quote-card {
+  border: 0;
+  box-shadow: 0 8px 24px rgba(30, 64, 120, .08);
+}
+
+.search-card { transition: transform .2s ease, box-shadow .2s ease; }
+.search-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(30, 64, 120, .13); }
+.quote-card { border-left: 4px solid #0d6efd; }
+.quote-card .blockquote { line-height: 1.7; }
+.author-link { font-weight: 700; text-decoration: none; }
+.author-link:hover { text-decoration: underline; }
+.author-portrait { max-height: 240px; width: 100%; object-fit: cover; }
+footer { background: #fff; }
+
+@media (max-width: 575px) {
+  .navbar-text { display: none; }
+  h1 { font-size: 2rem; }
+}
